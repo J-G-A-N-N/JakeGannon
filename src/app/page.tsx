@@ -178,7 +178,7 @@ export default function Page() {
                 Find me on GitHub
               </h2>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Browse the site's source and follow project updates on{" "}
+                Browse the site&apos;s source and follow project updates on{" "}
                 <a
                   className="underline underline-offset-4"
                   href="https://github.com/J-G-A-N-N"
