@@ -172,13 +172,19 @@ export default function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 16}>
             <div className="space-y-3">
               <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                Contact
+                Connect
               </div>
               <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                Get in Touch
+                Find me on GitHub
               </h2>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Explore my work and follow future project updates on GitHub.
+                Browse the site's source and follow project updates on{" "}
+                <a
+                  className="underline underline-offset-4"
+                  href="https://github.com/J-G-A-N-N"
+                >
+                  GitHub
+                </a>.
               </p>
             </div>
           </BlurFade>
