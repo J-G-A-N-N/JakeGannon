@@ -2,14 +2,16 @@
 
 A personal portfolio site built with Next.js and designed for GitHub Pages.
 
+Live site: <https://j-g-a-n-n.github.io/JakeGannon>
+
 ## Update the site
 
 Most personal content lives in one file: [`src/data/resume.tsx`](src/data/resume.tsx).
 
-- Edit the introduction, contact links, experience, education, skills, and project cards in `DATA`.
+- Edit the introduction, experience, education, skills, and project cards in `DATA`.
 - Replace the headshot at `public/jake-gannon.jpg`.
 - The Resume page is generated from the same editable content in `src/data/resume.tsx`.
-- Add project photos to `public/projects/` and refer to them with paths such as `/projects/bracket.jpg`.
+- Add project photos to `public/projects/`, then set a project's `image` to a path such as `/projects/bracket.jpg`. The GitHub Pages project path is added automatically.
 - Use `src/app/` when changing how pages are laid out; use `src/components/` for reusable pieces.
 
 ## Run locally
@@ -25,8 +27,9 @@ Open the local address printed by Next.js. To create a production build, run `np
 
 ## Deploy to GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` builds and publishes the site when changes are pushed to the repository's `main` branch. In the repository settings, enable Pages with **GitHub Actions** as the build and deployment source.
+GitHub Pages is enabled with **GitHub Actions** as the deployment source. Changes pushed to `main` build and publish automatically. The workflow is in `.github/workflows/pages.yml`.
 
 ## Credits
 
 This site was adapted from the portfolio project supplied by Marcel Dabek (`marceldabek.github.io`). The visual structure and starter components are based on that example; the profile content and personal assets here have been replaced with Jake Gannon's information. Please retain this credit when redistributing the adapted starter.
+
