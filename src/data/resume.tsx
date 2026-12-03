@@ -57,7 +57,7 @@ export const DATA = {
       href: "https://www.uconnformulasae.com/",
       badges: ["Leadership", "Vehicle Design"],
       location: "Storrs, CT",
-      title: "President; formerly Controls & Ergonomics Lead",
+      title: "President (2025 - Present); Controls & Ergonomics Lead (2024 - 2025)",
       logoUrl: "",
       start: "2024",
       end: "Present",
