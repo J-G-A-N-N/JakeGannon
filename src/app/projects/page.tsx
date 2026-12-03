@@ -20,7 +20,7 @@ export default function ProjectsPage() {
           </BlurFade>
           <BlurFade delay={0.1}>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Selected engineering, manufacturing, and motorsports experience. Project details are easy to expand as new work is ready to share.
+              Selected hands-on work across vehicle design, manufacturing, and motorsports.
             </p>
           </BlurFade>
         </div>
