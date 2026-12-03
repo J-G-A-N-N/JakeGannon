@@ -6,16 +6,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { cn, withBasePath } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 
 type LinkItem = { title?: string; type?: string; icon: React.ReactNode; href: string };
-
-const withBasePath = (src: string) =>
-  src.startsWith("/") && process.env.NODE_ENV === "production"
-    ? `/JakeGannon${src}`
-    : src;
 
 interface Props {
   title: string;
@@ -139,4 +134,3 @@ export function ProjectCard({
     </Card>
   );
 }
-

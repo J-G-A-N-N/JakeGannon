@@ -33,6 +33,7 @@ export default function ProjectsPage() {
               delay={BLUR_FADE_DELAY * 2 + id * 0.05}
             >
               <ProjectCard
+                slug={project.slug}
                 href={project.href}
                 key={project.title}
                 title={project.title}
@@ -51,4 +52,3 @@ export default function ProjectsPage() {
     </main>
   );
 }
-
