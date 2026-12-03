@@ -127,7 +127,7 @@ export default function Page() {
                   Check out my latest work
                 </h2>
                 <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I&apos;ve worked on a variety of projects, from simple one off parts to complex assemblies. Here are a few of my favorites.
+                  A selection of hands-on work across Formula SAE vehicle design, manufacturing, and motorsports.
                 </p>
               </div>
             </div>
