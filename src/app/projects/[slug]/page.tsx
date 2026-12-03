@@ -14,8 +14,8 @@ export function generateMetadata({ params }: ProjectParams) {
   const project = DATA.projects.find((item) => item.slug === params.slug);
 
   return project
-    ? { title: `${project.title} | Jake Gannon`, description: project.description }
-    : { title: "Project | Jake Gannon" };
+    ? { title: project.title, description: project.description }
+    : { title: "Project" };
 }
 
 export default function ProjectPage({ params }: ProjectParams) {
