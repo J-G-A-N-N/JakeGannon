@@ -12,6 +12,11 @@ import Link from "next/link";
 
 type LinkItem = { title?: string; type?: string; icon: React.ReactNode; href: string };
 
+const withBasePath = (src: string) =>
+  src.startsWith("/") && process.env.NODE_ENV === "production"
+    ? `/JakeGannon${src}`
+    : src;
+
 interface Props {
   title: string;
   href?: string;
@@ -47,7 +52,7 @@ export function ProjectCard({
   
   const mediaContent = video ? (
     <video
-      src={video}
+      src={withBasePath(video)}
       autoPlay
       loop
       muted
@@ -57,7 +62,7 @@ export function ProjectCard({
     />
   ) : image ? (
     <Image
-      src={image}
+      src={withBasePath(image)}
       alt={title}
       width={500}
       height={300}
