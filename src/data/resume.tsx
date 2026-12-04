@@ -14,6 +14,7 @@ export interface ProjectSection {
   body: string;
   bullets?: string[];
   image?: ProjectImage; // optional image shown above this section
+  images?: ProjectImage[]; // optional group of related images shown above this section
 }
 
 export interface ProjectLink {
@@ -246,13 +247,13 @@ const PROJECTS: Project[] = [
     },
     {
       slug: "formula-sae-driver-interface",
-      title: "Formula SAE Driver Interface & Steering",
+      title: "Formula SAE Driver Interface",
       href: "#",
       dates: "2024 - 2026",
       active: true,
       description:
-        "Developed driver-interface components for UConn Formula SAE, with work across cockpit fit, steering, pedals, braking, and manufacturability.",
-      technologies: ["Driver Ergonomics", "Steering", "Brake Systems", "CAD & Testing"],
+        "Developed UConn Formula SAE driver controls across steering, pedals, seat fit, paddle shifting, and a custom display, balancing packaging, ergonomics, and design requirements.",
+      technologies: ["Steering Rack", "Pedal Assembly", "Carbon Fiber", "Paddle Shifting", "Dashboard Electronics", "CAN Bus"],
       links: [],
       image: "",
       imageAlt: "",
@@ -266,19 +267,80 @@ const PROJECTS: Project[] = [
         role: "Controls & Ergonomics Lead (2024 - 2025); Formula SAE President (2025 - Present)",
         sections: [
           {
-            heading: "Design priorities",
-            body: "The cockpit needed to fit drivers with different dimensions while keeping steering and pedal inputs comfortable, responsive, and repeatable. Work covered seating position, line of sight, steering-column packaging, pedal travel, braking, and driver controls.",
-            bullets: [],
+            heading: "Steering assembly overview",
+            image: {
+              src: "/projects/driver-interface/steering-assembly.jpg",
+              alt: "CAD assembly of the Formula SAE steering wheel, steering column, rack, and supports",
+              caption: "Overall steering assembly CAD showing the wheel, column, and rack packaging.",
+            },
+            body: "The steering assembly connects driver input at the wheel to the rack through a supported steering column. The layout packages the wheel and column around the driver while keeping the wheel-mounted shift controls within reach. The team binder records a steering-wheel diameter increase from 9.99 in to 10.50 in and a calculated driver input-force reduction from 17.65 lbf to 16.54 lbf.",
           },
           {
-            heading: "Engineering work",
-            body: "Used CAD, driver fit checks, steering and pedal force calculations, and a steering-angle test fixture built from aluminum T-slot framing, cut steel, and 3D-printed jigs. The design binder also documents a throttle-pedal redesign informed by failure analysis and measured driver forces.",
-            bullets: [],
+            heading: "Steering rack, pinion, and suspension linkage",
+            images: [
+              {
+                src: "/projects/driver-interface/rack-support-layout.jpg",
+                alt: "Annotated CAD rack assembly showing suspension linkage and a rounded aluminum center housing with bushings",
+                caption: "Annotated rack layout: suspension linkage and the rounded aluminum housing with bushings that center the rack.",
+              },
+              {
+                src: "/projects/driver-interface/rack-front-teeth.jpg",
+                alt: "Front CAD view of the steering rack teeth and center pinion",
+                caption: "Front view showing the rack teeth and central pinion interface.",
+              },
+              {
+                src: "/projects/driver-interface/rack-front-housing.jpg",
+                alt: "Front CAD view of the steering rack with central housing and supports",
+                caption: "Front view of the rack housing, supports, and linkage interfaces.",
+              },
+            ],
+            body: "The rack-and-pinion converts steering-column rotation into side-to-side rack travel. In this layout, the pinion engages teeth along the rack near its center; the rounded aluminum housing and bushings locate and support the rack, while the end linkages transfer rack movement to the suspension. The CAD views document the support and packaging arrangement.",
           },
           {
-            heading: "Documented results",
-            body: "The 2026 driver-interface binder records a 34 lb system weight against a 35 lb target. It also records a steering-wheel diameter increase from 9.99 in to 10.50 in and a calculated driver input force decrease from 17.65 lbf to 16.54 lbf, a 6.6% reduction. These are team-binder results for the documented system.",
-            bullets: [],
+            heading: "Pedal assembly",
+            image: {
+              src: "/projects/driver-interface/pedal-assembly.jpg",
+              alt: "CAD pedal assembly with brake and throttle pedal bodies, pedal faces, and heel cups",
+              caption: "Pedal assembly with the brake, throttle, carbon-fiber pedal faces, and heel cups identified in the design binder.",
+            },
+            body: "The brake and throttle pedal structures use aluminum base and neck sections. Design notes list a 2,000 N brake load and a 223 N throttle load, each with a calculated factor of safety greater than 2. The brake master cylinders are mounted vertically to fit the package.",
+            bullets: [
+              "The brake and throttle pedal faces use seven-layer carbon-fiber laminates for stiffness and to limit side-to-side foot movement.",
+              "Heel cups use seven layers of carbon fiber over a Soric core to support the driver’s heels and improve foot stability.",
+              "An aluminum right-angle brake-line fitting connects to flexible lines in place of the previous banjo fitting.",
+            ],
+          },
+          {
+            heading: "Seat and harness integration",
+            image: {
+              src: "/projects/driver-interface/carbon-seat-harness.jpg",
+              alt: "Carbon-fiber seat installed in the Formula SAE cockpit with harness pass-throughs and mounting supports",
+              caption: "Cockpit seat and the binder’s documented layup, mounting, harness, and weight details.",
+            },
+            body: "The carbon-fiber seat was laid up over an MDF mold and attaches at three points using rivet nuts and tabs. Cutouts let the six-point harness pass through the seat and mount to the frame. The seat and connected supports weigh 4.3 lb, and the design binder notes positive driver feedback on the fit.",
+          },
+          {
+            heading: "Paddle shifting and half-shift control",
+            image: {
+              src: "/projects/driver-interface/paddle-shift-system.jpg",
+              alt: "Annotated paddle-shift system diagram and carbon-fiber handle with a half-shift button",
+              caption: "Shift-system flow diagram and the carbon-fiber handle, 3D-printed lever, and half-shift-to-neutral button.",
+            },
+            body: "The steering-wheel paddles send electrical requests to the ECU, which commands two lightweight four-port solenoids. A regulator supplies air from the bottle to pneumatic cylinders that actuate the transmission linkage. The half-shift button is epoxied into the carbon-fiber handle to select neutral; the lever is 3D printed, and the tabs include weight-saving cutouts.",
+          },
+          {
+            heading: "Dashboard controls and display electronics",
+            image: {
+              src: "/projects/driver-interface/dashboard-and-display.jpg",
+              alt: "Annotated dashboard layout with driver controls, LCD, warning indicators, and the display PCB",
+              caption: "Dashboard control layout paired with front and rear views of the custom display PCB.",
+            },
+            body: "The dashboard combines engine controls, driver feedback, and a custom display system. Its four-layer PCB is built around an STM32F303RET6 microcontroller, reads data from the Syvecs S8 ECU over CAN bus, and drives a Crystalfontz CFA634 20-by-4-character LCD.",
+            bullets: [
+              "Engine-enable switch primes the fuel pump and initializes the ECU; the ignition button closes the starter relay to crank the engine.",
+              "An LED bar displays engine speed, the gear-position display indicates the selected gear, and coolant and oil warning lights illuminate at set values independently of the LCD.",
+              "The LCD displays engine-sensor data, with dashboard buttons used to navigate its interface. The dash kill switch cuts power to the fuel pump, coils, and injectors.",
+            ],
           },
         ],
       },

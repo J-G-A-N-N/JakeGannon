@@ -126,38 +126,49 @@ export default function ProjectPage({ params }: ProjectParams) {
       )}
 
       <div className="space-y-7">
-        {details.sections.map((section) => (
-          <section key={section.heading} className="space-y-3">
-            {section.image && (
-              <figure className="space-y-2">
-                <Image
-                  src={withBasePath(section.image.src)}
-                  alt={section.image.alt}
-                  width={1200}
-                  height={900}
-                  className="h-auto w-full rounded-xl border shadow-sm"
-                />
-                {section.image.caption && (
-                  <figcaption className="text-xs text-muted-foreground">
-                    {section.image.caption}
-                  </figcaption>
-                )}
-              </figure>
-            )}
-            <h2 className="text-xl font-semibold">{section.heading}</h2>
-            <p className="text-pretty leading-relaxed text-muted-foreground">
-              {section.body}
-            </p>
-            {section.bullets && section.bullets.length > 0 && (
-              <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
-                {section.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-            )}
-          </section>
-        ))}
-      </div>
+        {details.sections.map((section) => {
+          const sectionImages = section.images?.length
+            ? section.images
+            : section.image
+              ? [section.image]
+              : [];
+
+          return (
+            <section key={section.heading} className="space-y-3">
+              {sectionImages.length > 0 && (
+                <div className={sectionImages.length > 1 ? "grid gap-4 sm:grid-cols-2" : "space-y-3"}>
+                  {sectionImages.map((image) => (
+                    <figure key={image.src} className="space-y-2">
+                      <Image
+                        src={withBasePath(image.src)}
+                        alt={image.alt}
+                        width={1200}
+                        height={900}
+                        className="h-auto w-full rounded-xl border shadow-sm"
+                      />
+                      {image.caption && (
+                        <figcaption className="text-xs text-muted-foreground">
+                          {image.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  ))}
+                </div>
+              )}
+              <h2 className="text-xl font-semibold">{section.heading}</h2>
+              <p className="text-pretty leading-relaxed text-muted-foreground">
+                {section.body}
+              </p>
+              {section.bullets && section.bullets.length > 0 && (
+                <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
+                  {section.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          );
+        })}
 
       {details.gallery && details.gallery.length > 0 && (
         <section className="space-y-3">
@@ -218,48 +229,3 @@ export default function ProjectPage({ params }: ProjectParams) {
             </Link>
           ))}
         </div>
-      )}
-
-      <nav
-        aria-label="More projects"
-        className="grid gap-3 border-t pt-6 sm:grid-cols-2"
-      >
-        {previous ? (
-          <Link
-            href={`/projects/${previous.slug}`}
-            className="rounded-xl border bg-card/50 p-4 text-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:bg-secondary/60"
-          >
-            <span className="block text-xs text-muted-foreground">Previous</span>
-            {previous.title}
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <Link
-            href={`/projects/${next.slug}`}
-            className="rounded-xl border bg-card/50 p-4 text-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:bg-secondary/60 sm:text-right"
-          >
-            <span className="block text-xs text-muted-foreground">Next</span>
-            {next.title}
-          </Link>
-        ) : (
-          <span />
-        )}
-      </nav>
-
-      <p className="rounded-xl border bg-gradient-to-r from-card via-card to-primary/5 px-4 py-5 text-center text-sm text-muted-foreground shadow-sm">
-        Want to talk about this work?{" "}
-        <a
-          href={linkedin.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-foreground underline underline-offset-4"
-        >
-          Connect on LinkedIn
-        </a>
-        .
-      </p>
-    </main>
-  );
-}
