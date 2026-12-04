@@ -192,31 +192,53 @@ const PROJECTS: Project[] = [
       dates: "2026",
       active: true,
       description:
-        "Redesigned a customer's rear-wing trusses to move the preferred wing element inside the car's rule envelope while reducing truss weight by 6 lb.",
-      technologies: ["SolidWorks", "Motorsports", "Packaging", "Weight Reduction"],
+        "Redesigned and installed lighter rear-wing trusses for a customer’s 718 Cayman GT4 Clubsport, tucking their preferred wing element inside the rules envelope on a two-day race-week deadline.",
+      technologies: ["SolidWorks", "1/8 in Aluminum", "Plasma Cutting", "Motorsports Packaging"],
       links: [],
-      image: "",
-      imageAlt: "",
-      imageCaption: "",
+      image: "/projects/718-cayman-wing-truss/installed-wing-hero.jpg",
+      imageAlt: "New aluminum trusses supporting the rear wing on a yellow 718 Cayman GT4 Clubsport",
+      imageCaption: "Installed trusses move the customer’s chosen wing element farther into the car; cable tensioners support high-speed rigidity.",
       details: {
-        status: "Completed",
-        stats: [{ label: "Truss weight reduction", value: "6 lb" }],
+        status: "Designed, fabricated, and installed before race week",
+        stats: [
+          { label: "Truss weight reduction", value: "6 lb" },
+          { label: "Design-to-install deadline", value: "2 days", note: "Before Watkins Glen race week" },
+          { label: "Material and mount stack", value: "1/8 in aluminum", note: "Stacked with a smaller block to retain the original 0.250 in mounting thickness" },
+        ],
         role: "Race Engineer / Technician, Speed Sport Tuning",
         sections: [
           {
             heading: "Challenge",
-            body: "A customer had selected a rear-wing element that was too large for the Porsche 718 Cayman GT4 Clubsport within the applicable rules. The goal was to retain the element while creating a legal installation on the car.",
-            bullets: [],
+            body: "A customer’s rear-wing element was too large for the car under the applicable rules. The goal was to preserve the element the customer wanted, move it farther into the 718 Cayman GT4 Clubsport, and complete the design, fabrication, and installation within two days before race week at Watkins Glen.",
           },
           {
-            heading: "Redesign",
-            body: "Redesigned the wing trusses in CAD and tucked the element farther into the car to satisfy the packaging constraint without changing the customer's preferred wing element.",
-            bullets: [],
+            heading: "Design for fit and weight",
+            body: "I redesigned the trusses in SolidWorks around the car’s existing mounting interface. Readily available 1/8 in aluminum plate, stacked with a smaller block, reduced material while maintaining the original 0.250 in mounting thickness.",
           },
           {
-            heading: "Outcome",
-            body: "The redesigned trusses were 6 lb lighter than the original truss arrangement and let the customer keep the wing element within the car's rule envelope.",
-            bullets: [],
+            heading: "Rapid fabrication",
+            body: "The truss profiles were plasma cut and needed little post-processing, making the short design-to-install schedule achievable. The supplied PDF views show the truss geometry and flat profile used to communicate the design.",
+          },
+          {
+            heading: "Race-week outcome",
+            body: "The installed design tucked the customer’s wing element within the applicable rules envelope and reduced truss weight by 6 lb. Cable tensioners were needed to maintain rigidity at high speed while retaining the weight savings and rule-compliant fit.",
+          },
+        ],
+        gallery: [
+          {
+            src: "/projects/718-cayman-wing-truss/installed-wing-full.jpg",
+            alt: "Full view of the rear wing and aluminum trusses installed on the yellow Cayman",
+            caption: "Full installed view of the revised supports, wing element, and cable tensioners.",
+          },
+          {
+            src: "/projects/718-cayman-wing-truss/wing-truss-assembly-view.png",
+            alt: "Isometric drawing view of the rear-wing truss profile and mounting pattern",
+            caption: "Isometric view rendered from the supplied rear-wing assembly PDF.",
+          },
+          {
+            src: "/projects/718-cayman-wing-truss/wing-truss-flat-layout.png",
+            alt: "Flat layout drawing of the rear-wing truss profile",
+            caption: "Flat profile view rendered from the supplied rear-wing layout PDF.",
           },
         ],
       },
@@ -244,30 +266,78 @@ const PROJECTS: Project[] = [
         sections: [
           {
             heading: "Design priorities",
-            body: "The cockpit needed to fit drivers with different dimensions while keeping steering and pedal inputs comfortable, responsive, and repeatable. Work covered seating position, line of sight, steering-column packaging, pedal travel, braking, and driver controls.",
-            bullets: [],
+            body: "The cockpit needed to fit drivers with different dimensions while keeping steering and pedal inputs comfortable, responsive, and repeatable. Work covered sea    {
+      slug: "motorsports-race-support",
+      title: "Motorsports Service & Race Support",
+      href: "#",
+      dates: "2024 - 2026",
+      active: true,
+      description:
+        "Selected Porsche race-car service work—from a high-revving LS3 Cayman and a ground-up 992.1 Cup-car build to engine and composite repairs—alongside IGT race support at Watkins Glen.",
+      technologies: ["Porsche Cup Cars", "Engine & Vehicle Service", "Race Support", "Composite Repair", "Packaging"],
+      links: [],
+      image: "",
+      imageAlt: "",
+      imageCaption: "Pit-wall view during an IGT race at Watkins Glen. Select play to watch the supplied race footage.",
+      video: "/projects/motorsports-race-support/watkins-glen-pit-wall.mp4",
+      details: {
+        stats: [
+          { label: "LS3 build", value: "700 hp / 600 lb-ft", note: "9,000 rpm engine" },
+          { label: "Customer cars supported", value: "40+" },
+        ],
+        role: "Race Engineer / Technician, Speed Sport Tuning",
+        sections: [
+          {
+            heading: "Green Cayman: LS3 integration",
+            body: "This Cayman combined a 9,000 rpm LS3 built for 700 hp and 600 lb-ft of torque with carbon-fiber body panels and an 8-into-1 header. I helped with engine-management work around cooling and oiling, packaging and tucking wiring, and related integration tasks.",
           },
           {
-            heading: "Engineering work",
-            body: "Used CAD, driver fit checks, steering and pedal force calculations, and a steering-angle test fixture built from aluminum T-slot framing, cut steel, and 3D-printed jigs. The design binder also documents a throttle-pedal redesign informed by failure analysis and measured driver forces.",
-            bullets: [],
+            heading: "Silver 992.1: ground-up Cup-car build",
+            body: "The silver 992.1 arrived from overseas disassembled for shipping and needed a full rebuild. I worked through the process of bringing a new Cup car together from the ground up, gaining a close look at how the major systems and components come together.",
           },
           {
-            heading: "Documented results",
-            body: "The 2026 driver-interface binder records a 34 lb system weight against a 35 lb target. It also records a steering-wheel diameter increase from 9.99 in to 10.50 in and a calculated driver input force decrease from 17.65 lbf to 16.54 lbf, a 6.6% reduction. These are team-binder results for the documented system.",
-            bullets: [],
+            heading: "718 Cayman GT4 Clubsport: engine replacement",
+            body: "I helped replace the engine in a customer’s 718 Cayman GT4 Clubsport after oiling issues. The service photo shows underside access during the workshop work.",
+          },
+          {
+            heading: "992.1: rear-wing repair",
+            body: "After debris from another car struck a 992.1’s rear wing while it avoided a crash, the wing broke apart. I re-skinned and stitched the structure back together. This specific repair is not shown in the supplied photos.",
+          },
+          {
+            heading: "1-of-5 ANDIAL Edition GT3 Cup: full refresh",
+            body: "My personal favorite was a full refresh and service on one of five ANDIAL Edition Porsche GT3 Cup cars ahead of a historic race. It remains one of the best-sounding cars I have worked on.",
+          },
+        ],
+        gallery: [
+          {
+            src: "/projects/motorsports-race-support/green-cayman-engine-bay.jpg",
+            alt: "Green Cayman with carbon-fiber bodywork and the LS3 engine package visible behind the cabin",
+            caption: "Green Cayman showing the carbon bodywork, engine packaging, and 8-into-1 exhaust.",
+          },
+          {
+            src: "/projects/motorsports-race-support/silver-992-ground-up-build.jpg",
+            alt: "Silver Porsche 992.1 on a lift with rear bodywork removed during the build",
+            caption: "Silver 992.1 during the ground-up Cup-car rebuild after overseas shipping.",
+          },
+          {
+            src: "/projects/motorsports-race-support/718-engine-replacement.jpg",
+            alt: "Technician working beneath a Porsche on a service lift",
+            caption: "Underside service access during work on the customer 718 Cayman GT4 Clubsport.",
+          },
+          {
+            src: "/projects/motorsports-race-support/composite-repair-detail.jpg",
+            alt: "Close-up of a damaged composite panel and exposed edge beside a pink Porsche",
+            caption: "Separate composite-panel detail from the shop; this is not the 992.1 rear-wing repair described above.",
+          },
+          {
+            src: "/projects/motorsports-race-support/andial-gt3-cup-refresh.jpg",
+            alt: "Red Coca-Cola-liveried Porsche 911 GT3 Cup car in the shop",
+            caption: "The 1-of-5 ANDIAL Edition Porsche GT3 Cup before its historic-race refresh and service.",
           },
         ],
       },
     },
-    {
-      slug: "manufacturing-process-improvement",
-      title: "Manufacturing & Process Improvement",
-      href: "#",
-      dates: "2025",
-      active: true,
-      description:
-        "Improved assembly instructions and prototyped 3D-printed fixtures with engineering and manufacturing teams at Leonardo DRS.",
+  ];ototyped 3D-printed fixtures with engineering and manufacturing teams at Leonardo DRS.",
       technologies: ["Manufacturing", "3D Printing", "Work Instructions", "Prototyping"],
       links: [],
       image: "",
