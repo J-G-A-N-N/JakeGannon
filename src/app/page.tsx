@@ -191,17 +191,7 @@ export default function Page() {
                   rel="noopener noreferrer"
                 >
                   LinkedIn
-                </a>{" "}
-                or browse the site&apos;s source and project updates on{" "}
-                <a
-                  className="underline underline-offset-4"
-                  href={DATA.contact.social.GitHub.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
-                </a>
-                .
+                </a>.
               </p>
             </div>
           </BlurFade>
