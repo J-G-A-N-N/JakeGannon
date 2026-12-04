@@ -301,7 +301,7 @@ export const DATA = {
       badges: ["Leadership", "Vehicle Design"],
       location: "Storrs, CT",
       title: "President (2025 - Present); Controls & Ergonomics Lead (2024 - 2025)",
-      logoUrl: "",
+      logoUrl: `${GITHUB_PAGES_BASE}/logos/uconn-formula-sae.png`,
       start: "2024",
       end: "Present",
       description:
@@ -313,7 +313,7 @@ export const DATA = {
       badges: ["Motorsports", "Fabrication"],
       location: "Danbury, CT",
       title: "Race Engineer / Technician",
-      logoUrl: "",
+      logoUrl: `${GITHUB_PAGES_BASE}/logos/speedsport-tuning.png`,
       start: "May 2026",
       end: "August 2026",
       description:
@@ -325,7 +325,7 @@ export const DATA = {
       badges: ["Manufacturing", "Process Improvement"],
       location: "Danbury, CT",
       title: "Manufacturing Intern",
-      logoUrl: "",
+      logoUrl: `${GITHUB_PAGES_BASE}/logos/leonardo-drs.png`,
       start: "June 2025",
       end: "August 2025",
       description:
@@ -337,7 +337,7 @@ export const DATA = {
       badges: ["Customer Operations", "Mechanics"],
       location: "Mount Kisco, NY",
       title: "Track Operator & Mechanic",
-      logoUrl: "",
+      logoUrl: `${GITHUB_PAGES_BASE}/logos/k1-speed.png`,
       start: "June 2024",
       end: "June 2025",
       description:
@@ -349,7 +349,7 @@ export const DATA = {
       school: "University of Connecticut",
       href: "https://uconn.edu",
       degree: "B.S. in Engineering, Mechanical Engineering | GPA: 3.4",
-      logoUrl: "",
+      logoUrl: `${GITHUB_PAGES_BASE}/logos/uconn-seal.png`,
       start: "2023",
       end: "May 2027",
     },

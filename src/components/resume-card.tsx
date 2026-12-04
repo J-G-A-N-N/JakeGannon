@@ -32,6 +32,7 @@ export const ResumeCard = ({
 }: ResumeCardProps) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
   const isSvg = React.useMemo(() => logoUrl?.toLowerCase().endsWith(".svg"), [logoUrl]);
+  const isFormulaSae = logoUrl?.includes("uconn-formula-sae");
 
   const header = (
     <CardHeader>
@@ -71,11 +72,11 @@ export const ResumeCard = ({
   return (
     <Card className="flex">
       <div className="flex-none">
-        <Avatar className={cn("border size-12 m-auto bg-muted-background dark:bg-foreground", isSvg ? "p-1.5" : "")}>
+        <Avatar className={cn("border size-12 m-auto bg-muted-background dark:bg-foreground", isSvg ? "p-1.5" : "", isFormulaSae && "bg-slate-950 dark:bg-slate-950")}>
           <AvatarImage
             src={logoUrl}
             alt={altText}
-            className={cn(isSvg ? "object-contain object-center" : "object-cover object-center")}
+            className={cn("object-contain object-center p-1", isSvg && "p-1.5")}
           />
           <AvatarFallback>{altText[0]}</AvatarFallback>
         </Avatar>
@@ -124,4 +125,3 @@ export const ResumeCard = ({
     </Card>
   );
 };
-
