@@ -302,10 +302,10 @@ export const DATA = {
       location: "Storrs, CT",
       title: "President (2025 - Present); Controls & Ergonomics Lead (2024 - 2025)",
       logoUrl: `${GITHUB_PAGES_BASE}/logos/uconn-formula-sae.png`,
-      start: "2024",
+      start: "2023",
       end: "Present",
       description:
-        "Lead a 15-student leadership team supporting 13 subsystems and more than 200 active members. Coordinate a $100K+ annual budget and 50+ industry sponsors, work with university administration, and lead team culture and communication. Previously led controls and ergonomics work, including steering, braking, driver interface, vehicle testing, and custom carbon fiber components.",
+        "Joined Formula SAE UConn as a team member in 2023, became Controls & Ergonomics Lead in 2024, and became President in 2025. I lead a 15-student leadership team supporting 13 subsystems and more than 200 active members, coordinate a $100K+ annual budget and 50+ industry sponsors, work with university administration, and guide team culture and communication. My controls work included steering, braking, driver interface, vehicle testing, and custom carbon fiber components.",
     },
     {
       company: "Speed Sport Tuning - Racing / Competition Department",
