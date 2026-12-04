@@ -169,6 +169,7 @@ export default function ProjectPage({ params }: ProjectParams) {
             </section>
           );
         })}
+      </div>
 
       {details.gallery && details.gallery.length > 0 && (
         <section className="space-y-3">
