@@ -230,3 +230,48 @@ export default function ProjectPage({ params }: ProjectParams) {
             </Link>
           ))}
         </div>
+      )}
+
+      <nav
+        aria-label="More projects"
+        className="grid gap-3 border-t pt-6 sm:grid-cols-2"
+      >
+        {previous ? (
+          <Link
+            href={`/projects/${previous.slug}`}
+            className="rounded-xl border bg-card/50 p-4 text-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:bg-secondary/60"
+          >
+            <span className="block text-xs text-muted-foreground">Previous</span>
+            {previous.title}
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next ? (
+          <Link
+            href={`/projects/${next.slug}`}
+            className="rounded-xl border bg-card/50 p-4 text-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:bg-secondary/60 sm:text-right"
+          >
+            <span className="block text-xs text-muted-foreground">Next</span>
+            {next.title}
+          </Link>
+        ) : (
+          <span />
+        )}
+      </nav>
+
+      <p className="rounded-xl border bg-gradient-to-r from-card via-card to-primary/5 px-4 py-5 text-center text-sm text-muted-foreground shadow-sm">
+        Want to talk about this work?{" "}
+        <a
+          href={linkedin.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-foreground underline underline-offset-4"
+        >
+          Connect on LinkedIn
+        </a>
+        .
+      </p>
+    </main>
+  );
+}
