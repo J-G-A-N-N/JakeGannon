@@ -127,7 +127,23 @@ export default function ProjectPage({ params }: ProjectParams) {
 
       <div className="space-y-7">
         {details.sections.map((section) => (
-          <section key={section.heading} className="space-y-2">
+          <section key={section.heading} className="space-y-3">
+            {section.image && (
+              <figure className="space-y-2">
+                <Image
+                  src={withBasePath(section.image.src)}
+                  alt={section.image.alt}
+                  width={1200}
+                  height={900}
+                  className="h-auto w-full rounded-xl border shadow-sm"
+                />
+                {section.image.caption && (
+                  <figcaption className="text-xs text-muted-foreground">
+                    {section.image.caption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
             <h2 className="text-xl font-semibold">{section.heading}</h2>
             <p className="text-pretty leading-relaxed text-muted-foreground">
               {section.body}
