@@ -150,14 +150,14 @@ const PROJECTS: Project[] = [
       dates: "2025 - 2026",
       active: true,
       description:
-        "Built a transient thermal and structural analysis workflow for Formula SAE brake rotors, then carried the drilled design toward manufacturing.",
+        "Analyzed a drilled 4130 Formula SAE brake rotor against the team’s slotted cast-iron baseline, then documented why manufacturing trials led the team to retain cast iron.",
       technologies: ["ANSYS", "Brake Thermal Analysis", "SolidWorks", "Manufacturing"],
       links: [],
       image: "/projects/brake-rotor-thermal-analysis/rotor-assembly-cast-iron.png",
       imageAlt: "CAD rendering of a slotted cast-iron brake rotor assembly with its hub and caliper",
       imageCaption: "The slotted cast-iron rotor assembly used as the team's established baseline.",
       details: {
-        status: "Analysis complete; drilled design carried toward manufacturing",
+        status: "Cast-iron rotors retained after drilled-batch post-processing issues",
         stats: [
           { label: "4130 steel (drilled)", value: "1.28 lb", note: "binder-reported peak 565.13°F" },
           { label: "Cast iron (slotted)", value: "1.35 lb", note: "binder-reported peak 596°F" },
