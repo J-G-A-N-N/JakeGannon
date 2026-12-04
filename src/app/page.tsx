@@ -149,8 +149,8 @@ export default function Page() {
                   title={project.title}
                   dates={project.dates}
                   tags={project.technologies}
-                  image={project.image}
-                  imageAlt={project.imageAlt}
+                  image={project.thumbnail?.src || project.image}
+                  imageAlt={project.thumbnail?.alt || project.imageAlt}
                   description={project.description}
                   video={(project as any).video}
                   links={project.links}
