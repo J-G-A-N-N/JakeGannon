@@ -328,7 +328,6 @@ const PROJECTS: Project[] = [
       video: "/projects/motorsports-race-support/watkins-glen-pit-wall.mp4",
       details: {
         stats: [
-          { label: "LS3 build", value: "700 hp / 600 lb-ft", note: "9,000 rpm engine" },
           { label: "Customer cars supported", value: "40+" },
         ],
         role: "Race Engineer / Technician, Speed Sport Tuning",
