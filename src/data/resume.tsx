@@ -153,9 +153,9 @@ const PROJECTS: Project[] = [
         "Built a transient thermal and structural analysis workflow for Formula SAE brake rotors, then carried the drilled design toward manufacturing.",
       technologies: ["ANSYS", "Brake Thermal Analysis", "SolidWorks", "Manufacturing"],
       links: [],
-      image: "/projects/brake-temperature-trace.png",
-      imageAlt: "Brake temperature telemetry plot with front-left and rear-left channels",
-      imageCaption: "Supplied brake-temperature telemetry. The plot labels its channels but does not show the measurement units.",
+      image: "/projects/brake-rotor-thermal-analysis/rotor-assembly-cast-iron.png",
+      imageAlt: "CAD rendering of a slotted cast-iron brake rotor assembly with its hub and caliper",
+      imageCaption: "The slotted cast-iron rotor assembly used as the team's established baseline.",
       details: {
         status: "Analysis complete; drilled design carried toward manufacturing",
         stats: [
@@ -165,27 +165,45 @@ const PROJECTS: Project[] = [
         role: "Controls & Ergonomics Lead, Formula SAE UConn",
         sections: [
           {
-            heading: "Engineering question",
-            body: "Estimate how an autocross braking cycle heats the rotor, then check whether candidate rotor designs can withstand pad loading at the modeled peak temperature.",
-            bullets: [],
+            heading: "Rotor assembly and baseline",
+            body: "The slotted cast-iron rotor assembly shown above is the team's established baseline. It was the configuration retained after manufacturing trials with the drilled rotor design.",
           },
           {
-            heading: "Analysis workflow",
-            body: "Calculated time-stepped brake energy from vehicle speed change and drag, converted it into rotor heat-flux inputs, and modeled cooling with speed-dependent convection and radiation. The transient thermal result fed a static structural case with force applied at the pad contact regions.",
-            bullets: [],
+            heading: "4130 drilled rotor design",
+            image: {
+              src: "/projects/brake-rotor-thermal-analysis/rotor-design-4130-drilled.png",
+              alt: "CAD rendering of a drilled 4130 steel brake rotor and hub assembly",
+              caption: "Drilled 4130 rotor concept shown with its hub and mounting assembly.",
+            },
+            body: "The proposed 4130 steel rotor uses a drilled face and a lightweight hub assembly. The design was evaluated against the existing slotted cast-iron rotor for mass, thermal response, braking use, and manufacturability.",
           },
           {
-            heading: "Design comparison",
-            body: "The supplied design binder reports a 1.28 lb drilled 4130 steel rotor compared with a 1.35 lb slotted cast-iron rotor. It records simulated peak temperatures of 565.13°F for 4130 steel and 596°F for cast iron. These are binder-reported simulation values, not readings from the telemetry plot above.",
-            bullets: [],
+            heading: "Thermal analysis and track data",
+            image: {
+              src: "/projects/brake-temperature-trace.png",
+              alt: "Brake temperature telemetry plot with front-left and rear-left channels",
+              caption: "Supplied brake-temperature telemetry. The plot labels its channels but does not show measurement units.",
+            },
+            body: "A transient thermal workflow estimated rotor heating through an autocross braking cycle. Vehicle speed change and drag informed time-stepped brake energy and rotor heat-flux inputs; speed-dependent convection and radiation modeled cooling. The resulting temperature field then informed a static structural case with force applied at the pad contact regions.",
+          },
+          {
+            heading: "Rotor design comparison",
+            body: "The supplied design binder reports a 1.28 lb drilled 4130 steel rotor compared with a 1.35 lb slotted cast-iron rotor. It records simulated peak temperatures of 565.13°F for 4130 steel and 596°F for cast iron. These are binder-reported simulation values, not direct readings from the telemetry plot.",
           },
           {
             heading: "Manufacturing handoff",
-            body: "Prepared the drilled rotor geometry in SolidWorks for the team's manufacturing process. The project record connects the analysis, CAD design, and track-temperature evidence in one place.",
-            bullets: [],
+            body: "The drilled rotor geometry was prepared in SolidWorks for the team's manufacturing process. Testing exposed post-processing problems that ruined the batch of drilled rotors, so the team stayed with the cast-iron rotors used previously.",
+          },
+          {
+            heading: "4130 drilled vs. cast-iron slotted matrix",
+            image: {
+              src: "/projects/brake-rotor-thermal-analysis/4130-drilled-vs-cast-iron-slotted.png",
+              alt: "Comparison matrix for 4130 drilled steel and cast-iron slotted brake rotors",
+              caption: "Side-by-side matrix comparing the two rotor options across thermal, material, durability, machining, and use-case criteria.",
+            },
+            body: "The matrix summarizes the design tradeoffs that informed the choice. The drilled 4130 option is lighter, while the slotted cast-iron rotor remained the team's choice after the manufacturing trial.",
           },
         ],
-      },
     },
     {
       slug: "718-cayman-rear-wing-truss",
@@ -253,7 +271,7 @@ const PROJECTS: Project[] = [
       active: true,
       description:
         "Developed UConn Formula SAE driver controls across steering, pedals, seat fit, paddle shifting, and a custom display, balancing packaging, ergonomics, and design requirements.",
-      technologies: ["Steering Rack", "Pedal Assembly", "Carbon Fiber", "Paddle Shifting", "Dashboard Electronics", "CAN Bus"],
+      technologies: ["Steering Rack", "Pedal Assembly", "Carbon Fiber", "Topology Optimization", "ANSYS FEA", "Paddle Shifting", "Dashboard Electronics", "CAN Bus"],
       links: [],
       image: "",
       imageAlt: "",
@@ -297,18 +315,60 @@ const PROJECTS: Project[] = [
             body: "The rack-and-pinion converts steering-column rotation into side-to-side rack travel. In this layout, the pinion engages teeth along the rack near its center; the rounded aluminum housing and bushings locate and support the rack, while the end linkages transfer rack movement to the suspension. The CAD views document the support and packaging arrangement.",
           },
           {
-            heading: "Pedal assembly",
-            image: {
-              src: "/projects/driver-interface/pedal-assembly.jpg",
-              alt: "CAD pedal assembly with brake and throttle pedal bodies, pedal faces, and heel cups",
-              caption: "Pedal assembly with the brake, throttle, carbon-fiber pedal faces, and heel cups identified in the design binder.",
-            },
-            body: "The brake and throttle pedal structures use aluminum base and neck sections. Design notes list a 2,000 N brake load and a 223 N throttle load, each with a calculated factor of safety greater than 2. The brake master cylinders are mounted vertically to fit the package.",
+            heading: "Throttle pedal",
+            images: [
+              {
+                src: "/projects/driver-interface/throttle-pedal-boundary-conditions.png",
+                alt: "ANSYS static structural setup for the throttle pedal, showing fixed supports and applied loads",
+                caption: "Boundary conditions show fixed base supports, a 50 lbf pedal input, and additional linkage loads.",
+              },
+              {
+                src: "/projects/driver-interface/throttle-pedal-safety-factor.png",
+                alt: "ANSYS safety-factor result for the throttle pedal assembly",
+                caption: "Throttle pedal static safety-factor plot; the provided result reports a 1.6886 minimum.",
+              },
+              {
+                src: "/projects/driver-interface/throttle-pedal-mesh.png",
+                alt: "Finite-element mesh for the throttle pedal assembly",
+                caption: "Mesh view documenting the structural model around the pedal and its interfaces.",
+              },
+              {
+                src: "/projects/driver-interface/throttle-pedal-neck-safety-factor.png",
+                alt: "ANSYS safety-factor result for the throttle pedal neck",
+                caption: "Neck-specific safety-factor plot; the provided result also reports a 1.6886 minimum.",
+              },
+            ],
+            body: "The throttle pedal uses an aluminum base and neck. Its static structural setup fixes the base mounting points and applies the pedal and linkage loads shown in the analysis: 50 lbf at the pedal, plus 32.963 lbf and 25 lbf at other interfaces. The meshed model and safety-factor plots document how the design was evaluated; the supplied plots report a minimum factor of safety of 1.6886.",
+          },
+          {
+            heading: "Brake pedal",
+            images: [
+              {
+                src: "/projects/driver-interface/brake-pedal-neck-analysis.png",
+                alt: "ANSYS safety-factor and deformation results for the brake pedal neck",
+                caption: "Brake pedal neck results at a 500 lbf load: minimum safety factor 2.232 and maximum deformation 0.0050718 in.",
+              },
+              {
+                src: "/projects/driver-interface/brake-pedal-base-safety-factor.png",
+                alt: "ANSYS safety-factor result for the brake pedal base",
+                caption: "Brake pedal base safety-factor plot; the provided result reports a 3.8108 minimum.",
+              },
+            ],
+            body: "The aluminum brake pedal was evaluated at a 500 lbf load. The neck weighs 0.40 lb, with 0.07 lb (14.9%) saved against the comparison design; its analysis reports a minimum safety factor of 2.232 and a maximum deformation of 0.0050718 in. The base weighs 0.35 lb, saving 0.27 lb (56.5%), and its safety-factor plot reports a 3.8108 minimum.",
             bullets: [
-              "The brake and throttle pedal faces use seven-layer carbon-fiber laminates for stiffness and to limit side-to-side foot movement.",
-              "Heel cups use seven layers of carbon fiber over a Soric core to support the driver’s heels and improve foot stability.",
+              "The master cylinders are mounted vertically to fit the package.",
+              "The brake and throttle pedal faces use seven-layer carbon-fiber laminates for stiffness and to limit side-to-side foot movement; heel cups use seven layers over a Soric core for heel support.",
               "An aluminum right-angle brake-line fitting connects to flexible lines in place of the previous banjo fitting.",
             ],
+          },
+          {
+            heading: "Pedal plate",
+            image: {
+              src: "/projects/driver-interface/pedal-plate-topology-analysis.png",
+              alt: "Topology-optimized pedal plate with finite-element stress and safety-factor plots",
+              caption: "Topology-optimized plate geometry with von Mises stress and safety-factor results; the reported minimum factor of safety is 1.8144.",
+            },
+            body: "Topology optimization shaped the pedal plate into an open rib network, reducing material in lower-priority regions while retaining primary load paths between the mounting points and pedal interfaces. The resulting geometry was checked with static structural analysis. The supplied plots report 224.26 MPa maximum von Mises stress and a minimum factor of safety of 1.8144 under the documented load cases. The plate weighs 1.08 lb, saving 1.88 lb (57.4%) against the comparison design.",
           },
           {
             heading: "Seat and harness integration",
