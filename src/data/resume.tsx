@@ -204,6 +204,7 @@ const PROJECTS: Project[] = [
             body: "The matrix summarizes the design tradeoffs that informed the choice. The drilled 4130 option is lighter, while the slotted cast-iron rotor remained the team's choice after the manufacturing trial.",
           },
         ],
+      },
     },
     {
       slug: "718-cayman-rear-wing-truss",
