@@ -1,43 +1,27 @@
-import { DATA } from "@/data/resume";
-import { Badge } from "@/components/ui/badge";
+import PdfViewer from "@/components/pdf-viewer";
+import { withBasePath } from "@/lib/utils";
+
+const resumePdf = withBasePath("/resume/jake-gannon-resume.pdf");
+const alternateResumePdf = withBasePath("/resume/jake-gannon-resume-alternate.pdf");
 
 export default function ResumePage() {
   return (
-    <main className="mx-auto w-full max-w-3xl space-y-10">
-      <header className="space-y-2 text-center">
+    <main className="mx-auto -mt-8 w-full max-w-5xl space-y-6 pb-24 sm:-mt-10">
+      <header className="space-y-3 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          Jake Gannon
+        </p>
         <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">Resume</h1>
-        <p className="text-muted-foreground">A concise overview of my education and experience.</p>
+        <p className="mx-auto max-w-2xl text-muted-foreground">
+          View the complete resume below or open the alternate version.
+        </p>
       </header>
-      <section className="space-y-4">
-        <h2 className="text-xl font-bold">Experience</h2>
-        {DATA.work.map((role) => (
-          <article key={role.company} className="space-y-1 border-b pb-4">
-            <div className="flex flex-wrap justify-between gap-2">
-              <h3 className="font-semibold">{role.company}</h3>
-              <span className="text-sm text-muted-foreground">{role.start} - {role.end}</span>
-            </div>
-            <p className="text-sm">{role.title} · {role.location}</p>
-            <p className="text-sm text-muted-foreground">{role.description}</p>
-          </article>
-        ))}
-      </section>
-      <section className="space-y-4">
-        <h2 className="text-xl font-bold">Education</h2>
-        {DATA.education.map((school) => (
-          <article key={school.school} className="flex flex-wrap justify-between gap-2">
-            <div>
-              <h3 className="font-semibold">{school.school}</h3>
-              <p className="text-sm text-muted-foreground">{school.degree}</p>
-            </div>
-            <span className="text-sm text-muted-foreground">{school.start} - {school.end}</span>
-          </article>
-        ))}
-      </section>
-      <section className="space-y-4">
-        <h2 className="text-xl font-bold">Technical Skills</h2>
-        <div className="flex flex-wrap gap-2">{DATA.skills.map((skill) => <Badge key={skill}>{skill}</Badge>)}</div>
-      </section>
+      <PdfViewer src={resumePdf} />
+      <p className="text-center text-sm text-muted-foreground">
+        <a href={alternateResumePdf} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
+          Open the alternate resume PDF
+        </a>
+      </p>
     </main>
   );
 }
-

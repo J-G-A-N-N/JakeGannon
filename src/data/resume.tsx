@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { FileTextIcon, FolderKanbanIcon, HomeIcon } from "lucide-react";
+import { FileTextIcon, FolderKanbanIcon, HomeIcon, ImagesIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 
@@ -545,6 +545,7 @@ export const DATA = {
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
     { href: "/projects", icon: FolderKanbanIcon, label: "Projects" },
+    { href: "/gallery", icon: ImagesIcon, label: "Gallery" },
     { href: "/resume", icon: FileTextIcon, label: "Resume" },
   ],
   contact: {
