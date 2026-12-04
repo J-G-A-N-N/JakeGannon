@@ -266,7 +266,52 @@ const PROJECTS: Project[] = [
         sections: [
           {
             heading: "Design priorities",
-            body: "The cockpit needed to fit drivers with different dimensions while keeping steering and pedal inputs comfortable, responsive, and repeatable. Work covered sea    {
+            body: "The cockpit needed to fit drivers with different dimensions while keeping steering and pedal inputs comfortable, responsive, and repeatable. Work covered seating position, line of sight, steering-column packaging, pedal travel, braking, and driver controls.",
+            bullets: [],
+          },
+          {
+            heading: "Engineering work",
+            body: "Used CAD, driver fit checks, steering and pedal force calculations, and a steering-angle test fixture built from aluminum T-slot framing, cut steel, and 3D-printed jigs. The design binder also documents a throttle-pedal redesign informed by failure analysis and measured driver forces.",
+            bullets: [],
+          },
+          {
+            heading: "Documented results",
+            body: "The 2026 driver-interface binder records a 34 lb system weight against a 35 lb target. It also records a steering-wheel diameter increase from 9.99 in to 10.50 in and a calculated driver input force decrease from 17.65 lbf to 16.54 lbf, a 6.6% reduction. These are team-binder results for the documented system.",
+            bullets: [],
+          },
+        ],
+      },
+    },
+    {
+      slug: "manufacturing-process-improvement",
+      title: "Manufacturing & Process Improvement",
+      href: "#",
+      dates: "2025",
+      active: true,
+      description:
+        "Improved assembly instructions and prototyped 3D-printed fixtures with engineering and manufacturing teams at Leonardo DRS.",
+      technologies: ["Manufacturing", "3D Printing", "Work Instructions", "Prototyping"],
+      links: [],
+      image: "",
+      imageAlt: "",
+      imageCaption: "",
+      details: {
+        role: "Manufacturing Intern, Leonardo DRS",
+        sections: [
+          {
+            heading: "Work",
+            body: "Worked with engineering and manufacturing teams to revise assembly instructions and build 3D-printed fixtures for production tasks.",
+            bullets: [],
+          },
+          {
+            heading: "Purpose",
+            body: "The instruction updates and fixtures aimed to reduce production time and the resources required to complete assembly work.",
+            bullets: [],
+          },
+        ],
+      },
+    },
+    {
       slug: "motorsports-race-support",
       title: "Motorsports Service & Race Support",
       href: "#",
@@ -333,58 +378,6 @@ const PROJECTS: Project[] = [
             src: "/projects/motorsports-race-support/andial-gt3-cup-refresh.jpg",
             alt: "Red Coca-Cola-liveried Porsche 911 GT3 Cup car in the shop",
             caption: "The 1-of-5 ANDIAL Edition Porsche GT3 Cup before its historic-race refresh and service.",
-          },
-        ],
-      },
-    },
-  ];ototyped 3D-printed fixtures with engineering and manufacturing teams at Leonardo DRS.",
-      technologies: ["Manufacturing", "3D Printing", "Work Instructions", "Prototyping"],
-      links: [],
-      image: "",
-      imageAlt: "",
-      imageCaption: "",
-      details: {
-        role: "Manufacturing Intern, Leonardo DRS",
-        sections: [
-          {
-            heading: "Work",
-            body: "Worked with engineering and manufacturing teams to revise assembly instructions and build 3D-printed fixtures for production tasks.",
-            bullets: [],
-          },
-          {
-            heading: "Purpose",
-            body: "The instruction updates and fixtures aimed to reduce production time and the resources required to complete assembly work.",
-            bullets: [],
-          },
-        ],
-      },
-    },
-    {
-      slug: "motorsports-race-support",
-      title: "Motorsports Service & Race Support",
-      href: "#",
-      dates: "2024 - 2026",
-      active: true,
-      description:
-        "Serviced Porsche Cayman and GT3 race cars and supported more than 40 customer cars through track days and race weeks.",
-      technologies: ["Race Support", "Vehicle Service", "Fabrication", "Troubleshooting"],
-      links: [],
-      image: "",
-      imageAlt: "",
-      imageCaption: "",
-      details: {
-        stats: [{ label: "Customer cars supported", value: "40+" }],
-        role: "Race Engineer / Technician, Speed Sport Tuning",
-        sections: [
-          {
-            heading: "Race and track support",
-            body: "Prepared Porsche Cayman and GT3 cars for track days and race weeks, prototyped customer components, rebuilt cars, and assisted with engine, transmission, fuse-box, and suspension work.",
-            bullets: [],
-          },
-          {
-            heading: "Customer operations",
-            body: "Supported more than 40 customer cars while coordinating hands-on work around event schedules and vehicle reliability needs.",
-            bullets: [],
           },
         ],
       },
