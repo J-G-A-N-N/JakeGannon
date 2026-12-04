@@ -276,8 +276,8 @@ const PROJECTS: Project[] = [
       technologies: ["Steering Rack", "Pedal Assembly", "Carbon Fiber", "Topology Optimization", "ANSYS FEA", "Paddle Shifting", "Dashboard Electronics", "CAN Bus"],
       links: [],
       thumbnail: {
-        src: "/projects/driver-interface/steering-assembly.jpg",
-        alt: "CAD assembly of the Formula SAE steering wheel, steering column, rack, and supports",
+        src: "/projects/driver-interface/static-tech-84.jpg",
+        alt: "UConn Formula SAE cockpit showing the steering wheel, dashboard display, and driver controls",
       },
       image: "",
       imageAlt: "",
