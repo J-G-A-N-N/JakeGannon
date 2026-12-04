@@ -61,6 +61,87 @@ const GITHUB_PAGES_BASE = process.env.NODE_ENV === "production" ? "/JakeGannon" 
 
 const PROJECTS: Project[] = [
     {
+      slug: "yamaha-r6-engine-rebuild",
+      title: "Yamaha R6 Engine Rebuild After Oil-Pump Failure",
+      href: "#",
+      dates: "",
+      active: true,
+      description:
+        "Rebuilt a 2008 Yamaha R6 engine after oil-pump failure led to rod knock and a spun rod bearing. The project follows the damage inspection, bearing-clearance check, valvetrain work, reassembly, and supplied break-in clip.",
+      technologies: ["2008 Yamaha YZF-R6", "Engine Rebuild", "Bearing Inspection", "Valvetrain"],
+      links: [
+        {
+          title: "2008 Yamaha manual catalog",
+          href: "https://www.yamahapubs.com/home/search?category_id=3&year=2008",
+          icon: <FileTextIcon className="size-3.5" />,
+        },
+      ],
+      image: "/projects/r6-engine-rebuild/reassembled-r6-engine.jpg",
+      imageAlt: "2008 Yamaha R6 engine during final assembly on the workbench",
+      imageCaption: "The engine nearing final assembly; the supplied break-in clip is the featured project media.",
+      video: "/projects/r6-engine-rebuild/rebuilt-r6-break-in.mp4",
+      details: {
+        role: "Engine rebuild",
+        team: "UConn Formula SAE",
+        status: "Rebuilt; break-in clip supplied",
+        stats: [
+          { label: "Engine", value: "2008 Yamaha R6" },
+          { label: "Failure", value: "Oil-pump failure", note: "Rod knock and a spun rod bearing" },
+          { label: "Documented work", value: "Inspection to reassembly", note: "Five photos plus break-in footage" },
+        ],
+        sections: [
+          {
+            heading: "Failure and teardown",
+            body: "An oil-pump failure was followed by rod knock and a spun rod bearing. The teardown photos capture bearing debris and the damaged rod-and-crank assembly, establishing why the engine needed a full internal inspection before it could go back together.",
+          },
+          {
+            heading: "Bearing measurement and repair",
+            body: "The Plastigage photo shows a connecting-rod big-end clearance check at the crankshaft pin. On the 2008 YZF-R6, bearing selection depends on the measured clearance and the original rod, cap, and bearing positions; the supplied photo documents the measurement setup, not a final recorded value. The correct 2008 factory service manual should govern clearance limits, bearing selection, and fastener procedures.",
+          },
+          {
+            heading: "Valvetrain service and reassembly",
+            body: "The valvetrain components were laid out for cleaning and inspection before the engine was closed up. A careful refresh also checks the oil pump and oil passages for the cause of the lubrication loss and debris, inspects affected surfaces and related parts, then reassembles and verifies valve timing and clearances to the matching service-manual specifications.",
+          },
+          {
+            heading: "Break-in and verification",
+            body: "The supplied clip is labeled as motor break-in and leads the project page. After an internal engine repair, first-start checks should follow the model-specific Yamaha procedure and include verifying oil supply, checking for leaks or abnormal noise, and completing the prescribed run-in before returning the car to service.",
+          },
+        ],
+        gallery: [
+          {
+            src: "/projects/r6-engine-rebuild/pump-failure-bearing-fragments.jpg",
+            alt: "Metal fragments documented during teardown after the oil-pump failure",
+            caption: "Failure evidence from teardown: fragments associated with the oil-pump failure were saved and documented before cleaning and inspection.",
+          },
+          {
+            src: "/projects/r6-engine-rebuild/spun-rod-bearing-damage.jpg",
+            alt: "Spun rod-bearing shells and crankshaft assembly laid out for inspection",
+            caption: "The spun rod bearing separated into damaged shell sections. The rod and crank surfaces were inspected before replacement-part selection.",
+          },
+          {
+            src: "/projects/r6-engine-rebuild/crank-clearance-plastigage.jpg",
+            alt: "Plastigage placed on a Yamaha R6 crankshaft pin for a bearing-clearance check",
+            caption: "Plastigage records the big-end bearing-clearance check. The image shows the setup, not a legible final reading.",
+          },
+          {
+            src: "/projects/r6-engine-rebuild/valvetrain-cleaning-inspection.jpg",
+            alt: "R6 valves, retainers, buckets, and shims organized on a towel during cleaning and inspection",
+            caption: "Valvetrain parts sorted on the bench for cleaning and inspection before cylinder-head reassembly.",
+          },
+          {
+            src: "/projects/r6-engine-rebuild/reassembled-r6-engine.jpg",
+            alt: "Yamaha R6 engine being assembled on a workbench",
+            caption: "Final assembly on the bench, bringing the refreshed engine back together after internal inspection and cleaning.",
+          },
+        ],
+        takeaways: [
+          "A lubrication failure requires tracing the oil-supply fault and checking the full circuit for debris, not just replacing the visibly damaged bearing.",
+          "Keep each connecting rod, cap, and bearing position identified through teardown so measured clearances can be matched to the correct parts.",
+          "Use the exact 2008 YZF-R6 factory service manual for clearance limits, bearing selection, torque values, timing, and first-start procedures.",
+        ],
+      },
+    },
+    {
       slug: "brake-rotor-thermal-analysis",
       title: "Brake Rotor Thermal Analysis & Manufacturing",
       href: "#",

@@ -38,9 +38,11 @@ export default function ProjectPage({ params }: ProjectParams) {
       </Link>
 
       <header className="space-y-4">
-        <time className="inline-flex w-fit rounded-full border bg-secondary/60 px-3 py-1 text-xs font-medium tracking-wide text-muted-foreground">
-          {project.dates}
-        </time>
+        {project.dates && (
+          <time className="inline-flex w-fit rounded-full border bg-secondary/60 px-3 py-1 text-xs font-medium tracking-wide text-muted-foreground">
+            {project.dates}
+          </time>
+        )}
         <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
           {project.title}
         </h1>
@@ -69,7 +71,26 @@ export default function ProjectPage({ params }: ProjectParams) {
         </dl>
       </header>
 
-      {project.image && (
+      {project.video && (
+        <figure className="space-y-2">
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            poster={project.image ? withBasePath(project.image) : undefined}
+            className="w-full rounded-xl border bg-black shadow-sm"
+            aria-label={`${project.title} break-in video`}
+          >
+            <source src={withBasePath(project.video)} type="video/mp4" />
+            Your browser could not play the video. <a href={withBasePath(project.video)}>Open the clip</a>.
+          </video>
+          <figcaption className="text-xs text-muted-foreground">
+            Supplied engine break-in clip. Select play to view the footage.
+          </figcaption>
+        </figure>
+      )}
+
+      {project.image && !project.video && (
         <figure className="space-y-2">
           <Image
             src={withBasePath(project.image)}

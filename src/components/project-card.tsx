@@ -51,6 +51,7 @@ export function ProjectCard({
   const mediaContent = video ? (
     <video
       src={withBasePath(video)}
+      poster={image ? withBasePath(image) : undefined}
       autoPlay
       loop
       muted
@@ -120,7 +121,7 @@ export function ProjectCard({
               </span>
             )}
           </CardTitle>
-          <time className="font-sans text-xs">{dates}</time>
+          {dates && <time className="font-sans text-xs">{dates}</time>}
           <div className="hidden font-sans text-xs underline print:visible">
             {link?.replace("https://", "").replace("www.", "").replace("/", "")}
           </div>
