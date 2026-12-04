@@ -254,7 +254,7 @@ export const DATA = {
     "Mechanical engineering student at UConn, Formula SAE team president, and hands-on builder interested in vehicle design, manufacturing, and motorsports.",
   summary:
     "I’m a **Mechanical Engineering student at the University of Connecticut**, graduating in May 2027. I currently serve as **President of Formula SAE UConn**, coordinating a 200+ member student engineering team and supporting the design, preparation, and testing of our race cars. My experience spans vehicle systems, manufacturing, motorsports, and practical problem-solving. I enjoy taking an idea from CAD through fabrication, testing, and refinement.",
-  avatarUrl: `${GITHUB_PAGES_BASE}/jake-gannon.jpg`,
+  avatarUrl: `${GITHUB_PAGES_BASE}/jake-gannon-profile.jpg`,
   skills: [
     "SolidWorks",
     "Creo Parametric",
