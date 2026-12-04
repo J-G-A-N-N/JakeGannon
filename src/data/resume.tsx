@@ -381,7 +381,6 @@ const PROJECTS: Project[] = [
         ],
       },
     },
-    },
   ];
 
 /**
