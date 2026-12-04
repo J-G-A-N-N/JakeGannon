@@ -293,9 +293,9 @@ const PROJECTS: Project[] = [
         "Improved assembly instructions and prototyped 3D-printed fixtures with engineering and manufacturing teams at Leonardo DRS.",
       technologies: ["Manufacturing", "3D Printing", "Work Instructions", "Prototyping"],
       links: [],
-      image: "",
-      imageAlt: "",
-      imageCaption: "",
+      image: "/projects/leonardo-drs-facility.jpg",
+      imageAlt: "Exterior view of a Leonardo DRS facility.",
+      imageCaption: "Company facility exterior, included for context.",
       details: {
         role: "Manufacturing Intern, Leonardo DRS",
         sections: [
