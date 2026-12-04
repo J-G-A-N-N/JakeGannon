@@ -17,7 +17,7 @@ export default function Page() {
   <main className="flex flex-col min-h-[100dvh] space-y-10 max-w-2xl mx-auto w-full">
       <section id="hero">
         <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 flex justify-between">
+          <div className="flex items-center justify-between gap-5 rounded-2xl border bg-gradient-to-br from-card via-card to-primary/5 p-5 shadow-sm sm:p-7">
             <div className="flex-col flex flex-1 space-y-1.5">
               <BlurFadeText
                 delay={BLUR_FADE_DELAY}
@@ -32,8 +32,12 @@ export default function Page() {
               />
             </div>
             <BlurFade delay={BLUR_FADE_DELAY}>
-              <Avatar className="size-28 border">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
+              <Avatar className="size-28 border-2 border-background shadow-lg ring-1 ring-foreground/10">
+                <AvatarImage
+                  alt={DATA.name}
+                  src={DATA.avatarUrl}
+                  className="object-cover object-top scale-110"
+                />
                 <AvatarFallback>{DATA.initials}</AvatarFallback>
               </Avatar>
             </BlurFade>
@@ -145,8 +149,8 @@ export default function Page() {
                   title={project.title}
                   dates={project.dates}
                   tags={project.technologies}
-                  // description muted by default
                   image={project.image}
+                  imageAlt={project.imageAlt}
                   description={project.description}
                   video={(project as any).video}
                   links={project.links}
@@ -176,16 +180,28 @@ export default function Page() {
                 Connect
               </div>
               <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                Find me on GitHub
+                Let&apos;s connect
               </h2>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Browse the site&apos;s source and follow project updates on{" "}
+                Find me on{" "}
                 <a
                   className="underline underline-offset-4"
-                  href="https://github.com/J-G-A-N-N"
+                  href={DATA.contact.social.LinkedIn.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </a>{" "}
+                or browse the site&apos;s source and project updates on{" "}
+                <a
+                  className="underline underline-offset-4"
+                  href={DATA.contact.social.GitHub.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   GitHub
-                </a>.
+                </a>
+                .
               </p>
             </div>
           </BlurFade>

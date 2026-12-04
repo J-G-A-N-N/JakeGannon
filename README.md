@@ -15,6 +15,8 @@ Most personal content lives in one file: [`src/data/resume.tsx`](src/data/resume
 - Add project photos to `public/projects/`, then set the project's `image`, `imageAlt`, and `imageCaption` fields. Use a path such as `/projects/bracket.jpg`; the GitHub Pages project path is added automatically.
 - Use `src/app/` when changing how pages are laid out; use `src/components/` for reusable pieces.
 
+See **CONTENT_GUIDE.md** for a copy-paste project template and a table of common edits.
+
 ## Run locally
 
 Install Node.js, then run:

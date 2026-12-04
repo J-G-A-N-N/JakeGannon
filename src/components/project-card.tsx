@@ -9,6 +9,7 @@ import {
 import { cn, withBasePath } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
+import { Cog } from "lucide-react";
 
 type LinkItem = { title?: string; type?: string; icon: React.ReactNode; href: string };
 
@@ -19,6 +20,7 @@ interface Props {
   tags?: ReadonlyArray<string>;
   link?: string;
   image?: string;
+  imageAlt?: string;
   description?: string;
   video?: string;
   links?: ReadonlyArray<LinkItem>;
@@ -35,6 +37,7 @@ export function ProjectCard({
   tags,
   link,
   image,
+  imageAlt,
   description,
   video,
   links,
@@ -52,29 +55,48 @@ export function ProjectCard({
       loop
       muted
       playsInline
-      className="pointer-events-none mx-auto h-40 w-full object-cover object-top"
+      className="pointer-events-none mx-auto h-40 w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
       style={objectPosition ? { objectPosition } : undefined}
     />
   ) : image ? (
     <Image
       src={withBasePath(image)}
-      alt={title}
+      alt={imageAlt || title}
       width={500}
       height={300}
       loading="lazy"
-      className="h-40 w-full overflow-hidden object-cover object-top"
+      className="h-40 w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
       style={objectPosition ? { objectPosition } : undefined}
     />
-  ) : null;
+  ) : (
+    <div
+      aria-hidden="true"
+      className="relative flex h-40 w-full items-end overflow-hidden bg-gradient-to-br from-primary/10 via-background to-muted/60 p-4 transition-transform duration-500 group-hover:scale-[1.03]"
+    >
+      <div className="absolute -right-8 -top-10 size-40 rounded-full border border-primary/10" />
+      <div className="absolute right-3 top-5 size-24 rounded-full border border-primary/10" />
+      <div className="relative flex items-center gap-3">
+        <span className="flex size-10 items-center justify-center rounded-xl border bg-background/80 shadow-sm">
+          <Cog className="size-5 text-primary" />
+        </span>
+        <span>
+          <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            Selected work
+          </span>
+          <span className="block text-sm font-medium">{tags?.[0] ?? "Engineering"}</span>
+        </span>
+      </div>
+    </div>
+  );
 
   return (
     <Card
       className={
-        "flex flex-col overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out h-full"
+        "group flex flex-col overflow-hidden border hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out h-full"
       }
     >
       {mediaContent && (isClickable ? (
-        <Link href={internalHref} className={cn("block cursor-pointer", className)}>
+        <Link href={internalHref} className={cn("block cursor-pointer overflow-hidden", className)}>
           {mediaContent}
         </Link>
       ) : (
