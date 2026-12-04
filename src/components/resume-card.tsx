@@ -37,7 +37,9 @@ export const ResumeCard = ({
     ? "bg-[#0b1b3c] dark:bg-[#0b1b3c]"
     : logoUrl?.includes("speedsport-tuning")
       ? "bg-black dark:bg-black"
-      : "bg-white dark:bg-white";
+      : logoUrl?.includes("leonardo-drs")
+        ? "bg-[#e7002c] dark:bg-[#e7002c]"
+        : "bg-white dark:bg-white";
 
   const header = (
     <CardHeader>
