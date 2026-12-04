@@ -36,7 +36,7 @@ export default function Page() {
                 <AvatarImage
                   alt={DATA.name}
                   src={DATA.avatarUrl}
-                  className="object-cover object-top scale-150 translate-y-2"
+                  className="object-cover object-top scale-200 translate-y-3"
                 />
                 <AvatarFallback>{DATA.initials}</AvatarFallback>
               </Avatar>
