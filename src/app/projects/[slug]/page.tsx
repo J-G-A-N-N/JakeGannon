@@ -79,13 +79,13 @@ export default function ProjectPage({ params }: ProjectParams) {
             preload="metadata"
             poster={project.image ? withBasePath(project.image) : undefined}
             className="w-full rounded-xl border bg-black shadow-sm"
-            aria-label={`${project.title} break-in video`}
+            aria-label={`${project.title} featured video`}
           >
             <source src={withBasePath(project.video)} type="video/mp4" />
             Your browser could not play the video. <a href={withBasePath(project.video)}>Open the clip</a>.
           </video>
           <figcaption className="text-xs text-muted-foreground">
-            Supplied engine break-in clip. Select play to view the footage.
+            {project.imageCaption || "Select play to view the project footage."}
           </figcaption>
         </figure>
       )}
