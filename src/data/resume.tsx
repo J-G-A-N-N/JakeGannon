@@ -13,6 +13,7 @@ export interface ProjectSection {
   heading: string;
   body: string;
   bullets?: string[];
+  image?: ProjectImage; // optional image shown above this section
 }
 
 export interface ProjectLink {
@@ -334,53 +335,52 @@ const PROJECTS: Project[] = [
         sections: [
           {
             heading: "Green Cayman: LS3 integration",
+            image: {
+              src: "/projects/motorsports-race-support/green-cayman-engine-bay.jpg",
+              alt: "Green Cayman with carbon-fiber bodywork and the LS3 engine package visible behind the cabin",
+              caption: "Carbon bodywork, engine packaging, and the 8-into-1 exhaust on the green Cayman.",
+            },
             body: "This Cayman combined a 9,000 rpm LS3 built for 700 hp and 600 lb-ft of torque with carbon-fiber body panels and an 8-into-1 header. I helped with engine-management work around cooling and oiling, packaging and tucking wiring, and related integration tasks.",
           },
           {
             heading: "Silver 992.1: ground-up Cup-car build",
+            image: {
+              src: "/projects/motorsports-race-support/silver-992-ground-up-build.jpg",
+              alt: "Silver Porsche 992.1 on a lift with rear bodywork removed during the build",
+              caption: "Silver 992.1 during the ground-up Cup-car rebuild after overseas shipping.",
+            },
             body: "The silver 992.1 arrived from overseas disassembled for shipping and needed a full rebuild. I worked through the process of bringing a new Cup car together from the ground up, gaining a close look at how the major systems and components come together.",
           },
           {
             heading: "718 Cayman GT4 Clubsport: engine replacement",
+            image: {
+              src: "/projects/motorsports-race-support/718-engine-replacement.jpg",
+              alt: "Technician working beneath a Porsche on a service lift",
+              caption: "Underside service access during work on the customer 718 Cayman GT4 Clubsport.",
+            },
             body: "I helped replace the engine in a customer’s 718 Cayman GT4 Clubsport after oiling issues. The service photo shows underside access during the workshop work.",
           },
           {
             heading: "992.1: rear-wing repair",
+            image: {
+              src: "/projects/motorsports-race-support/composite-repair-detail.jpg",
+              alt: "Close-up of a damaged composite panel and exposed edge beside a pink Porsche",
+              caption: "Separate composite-panel detail from the shop; it does not show the 992.1 rear-wing repair described here.",
+            },
             body: "After debris from another car struck a 992.1’s rear wing while it avoided a crash, the wing broke apart. I re-skinned and stitched the structure back together. This specific repair is not shown in the supplied photos.",
           },
           {
             heading: "1-of-5 ANDIAL Edition GT3 Cup: full refresh",
+            image: {
+              src: "/projects/motorsports-race-support/andial-gt3-cup-refresh.jpg",
+              alt: "Red Coca-Cola-liveried Porsche 911 GT3 Cup car in the shop",
+              caption: "The 1-of-5 ANDIAL Edition Porsche GT3 Cup before its historic-race refresh and service.",
+            },
             body: "My personal favorite was a full refresh and service on one of five ANDIAL Edition Porsche GT3 Cup cars ahead of a historic race. It remains one of the best-sounding cars I have worked on.",
           },
         ],
-        gallery: [
-          {
-            src: "/projects/motorsports-race-support/green-cayman-engine-bay.jpg",
-            alt: "Green Cayman with carbon-fiber bodywork and the LS3 engine package visible behind the cabin",
-            caption: "Green Cayman showing the carbon bodywork, engine packaging, and 8-into-1 exhaust.",
-          },
-          {
-            src: "/projects/motorsports-race-support/silver-992-ground-up-build.jpg",
-            alt: "Silver Porsche 992.1 on a lift with rear bodywork removed during the build",
-            caption: "Silver 992.1 during the ground-up Cup-car rebuild after overseas shipping.",
-          },
-          {
-            src: "/projects/motorsports-race-support/718-engine-replacement.jpg",
-            alt: "Technician working beneath a Porsche on a service lift",
-            caption: "Underside service access during work on the customer 718 Cayman GT4 Clubsport.",
-          },
-          {
-            src: "/projects/motorsports-race-support/composite-repair-detail.jpg",
-            alt: "Close-up of a damaged composite panel and exposed edge beside a pink Porsche",
-            caption: "Separate composite-panel detail from the shop; this is not the 992.1 rear-wing repair described above.",
-          },
-          {
-            src: "/projects/motorsports-race-support/andial-gt3-cup-refresh.jpg",
-            alt: "Red Coca-Cola-liveried Porsche 911 GT3 Cup car in the shop",
-            caption: "The 1-of-5 ANDIAL Edition Porsche GT3 Cup before its historic-race refresh and service.",
-          },
-        ],
       },
+    },
     },
   ];
 
