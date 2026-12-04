@@ -44,6 +44,7 @@ export interface Project {
   description: string; // one or two sentences for the project card
   technologies: string[];
   links: ProjectLink[];
+  thumbnail?: ProjectImage; // optional listing thumbnail, separate from the project-page hero
   image: string; // card + page hero image ("" for none)
   imageAlt: string;
   imageCaption: string;
@@ -274,6 +275,10 @@ const PROJECTS: Project[] = [
         "Developed UConn Formula SAE driver controls across steering, pedals, seat fit, paddle shifting, and a custom display, balancing packaging, ergonomics, and design requirements.",
       technologies: ["Steering Rack", "Pedal Assembly", "Carbon Fiber", "Topology Optimization", "ANSYS FEA", "Paddle Shifting", "Dashboard Electronics", "CAN Bus"],
       links: [],
+      thumbnail: {
+        src: "/projects/driver-interface/steering-assembly.jpg",
+        alt: "CAD assembly of the Formula SAE steering wheel, steering column, rack, and supports",
+      },
       image: "",
       imageAlt: "",
       imageCaption: "",

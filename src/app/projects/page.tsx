@@ -39,8 +39,8 @@ export default function ProjectsPage() {
                 title={project.title}
                 dates={project.dates}
                 tags={project.technologies}
-                image={project.image}
-                imageAlt={project.imageAlt}
+                image={project.thumbnail?.src || project.image}
+                imageAlt={project.thumbnail?.alt || project.imageAlt}
                 description={project.description}
                 video={"video" in project ? (project as any).video : undefined}
                 links={project.links}
