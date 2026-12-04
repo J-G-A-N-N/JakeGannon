@@ -3,6 +3,7 @@ import { withBasePath } from "@/lib/utils";
 
 const resumePdf = withBasePath("/resume/jake-gannon-resume.pdf");
 const alternateResumePdf = withBasePath("/resume/jake-gannon-resume-alternate.pdf");
+const resumePreview = withBasePath("/resume/jake-gannon-resume-preview.png");
 
 export default function ResumePage() {
   return (
@@ -16,7 +17,7 @@ export default function ResumePage() {
           View the complete resume below or open the alternate version.
         </p>
       </header>
-      <PdfViewer src={resumePdf} />
+      <PdfViewer src={resumePdf} previewSrc={resumePreview} />
       <p className="text-center text-sm text-muted-foreground">
         <a href={alternateResumePdf} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
           Open the alternate resume PDF

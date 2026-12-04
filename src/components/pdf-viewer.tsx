@@ -1,17 +1,23 @@
 "use client";
 
+import Image from "next/image";
+
 interface PdfViewerProps {
   src: string;
+  previewSrc: string;
 }
 
-export default function PdfViewer({ src }: PdfViewerProps) {
+export default function PdfViewer({ src, previewSrc }: PdfViewerProps) {
   return (
     <div>
-      <div className="rounded-lg overflow-hidden ring-1 ring-black/10 dark:ring-white/10 bg-white dark:bg-zinc-900">
-        <iframe
-          title="Jake Gannon's resume"
-          src={src}
-          className="w-full h-[calc(100vh-3rem)] md:h-[calc(100vh-4rem)]"
+      <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-lg ring-1 ring-black/10 dark:ring-white/10 bg-white">
+        <Image
+          src={previewSrc}
+          alt="Full-page preview of Jake Gannon's resume"
+          width={1700}
+          height={2200}
+          priority
+          className="h-auto w-full"
         />
       </div>
       <div className="mt-2 flex justify-center gap-4 text-xs text-muted-foreground">
